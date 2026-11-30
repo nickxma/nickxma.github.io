@@ -1,0 +1,49 @@
+/* The published essay is presented as a book jacket on the opening spread. */
+.feature {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 340px);
+  margin-top: 26px;
+  padding: 28px 24px 14px;
+  color: #f8f4e5;
+  background: #dee3d5;
+  border: 1px solid #cbd2c2;
+}
+.feature-jacket {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  width: 78%;
+  aspect-ratio: 4 / 5;
+  padding: 9% 8% 0;
+  background: #253a32;
+  box-shadow: 6px 10px 14px -6px #1d2c2760, 1px 1px 2px #26382e66;
+  transform: rotate(-3deg);
+  transition: transform .2s ease;
+}
+.feature-jacket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0003, transparent 2%, #ffffff18 3%, #0001 4%, transparent 6%);
+}
+.feature-caption { font: 650 10px/1.4 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .14em; }
+.feature-title { margin: auto 0; font: 400 clamp(21px, 2.2vw, 30px)/1.05 Georgia,serif; letter-spacing: -.04em; }
+.feature-photo {
+  height: 42%;
+  margin-inline: -15%;
+  background: url("/essays/life-when-you-win/img/win-lose-coast-restored.jpg") center top / 100% auto;
+}
+.feature-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 22px;
+  color: #273c31;
+  font: 600 14px/1.4 system-ui,sans-serif;
+}
+.feature:hover .feature-jacket, .feature:focus-visible .feature-jacket { transform: rotate(-1deg) translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .feature-jacket { transition: none; } }
