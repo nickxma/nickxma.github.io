@@ -221,6 +221,18 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 <nav class="nav">
   <a href="/" class="nav-logo">Paradox of Acceptance</a>
   <div class="nav-right">
+    <button class="index-trigger" popovertarget="section-index">Index <span aria-hidden="true">⌄</span></button>
+    <div class="index-menu" id="section-index" popover>
+      <ul class="sidebar-nav">
+      <li><a href="#about" class="active">About</a></li>
+      <li><a href="#start">Where to start</a></li>
+      <li><a href="#tools">Interactive Tools</a></li>
+      <li><a href="#paradoxes">Paradoxes</a></li>
+      <li><a href="#more">More</a></li>
+      <li><a href="/pass/">Pass</a></li>
+      <li><a href="https://convergence-mvp.vercel.app" target="_blank" rel="noopener">Ask a Question ↗</a></li>
+    </ul>
+    </div>
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
     <span class="toggle-track"><span class="toggle-knob"></span></span>
     <svg class="moon-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -246,22 +258,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 <hr class="divider">
 
-<!-- Body: sidebar + content -->
+<!-- Reading room -->
 <div class="body-layout">
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-label">Navigation</div>
-    <ul class="sidebar-nav">
-      <li><a href="#about" class="active">About</a></li>
-      <li><a href="#start">Where to start</a></li>
-      <li><a href="#tools">Interactive Tools</a></li>
-      <li><a href="#paradoxes">Paradoxes</a></li>
-      <li><a href="#more">More</a></li>
-      <li><a href="/pass/">Pass</a></li>
-      <li><a href="https://convergence-mvp.vercel.app" target="_blank" rel="noopener">Ask a Question ↗</a></li>
-    </ul>
-  </aside>
 
   <!-- Content -->
   <main class="content">
@@ -501,7 +500,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   });
 })();
 
-/* Sidebar active state on scroll */
+document.querySelector('.index-menu').addEventListener('click', event => {
+  if (event.target.closest('a')) document.querySelector('.index-menu').hidePopover();
+});
+
+/* Index active state on scroll */
 (function() {
   var links = document.querySelectorAll('.sidebar-nav a');
   var sections = ['about', 'start', 'tools', 'paradoxes', 'more'];
