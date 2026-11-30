@@ -118,6 +118,10 @@
   .nav-logo::before { width: 19px; }
   .nav-right { margin-left: auto; }
   .nav-right .auth-area { width: auto; }
+}
+
+@media (max-width: 900px) {
+  .nav:has(.auth-form[style*="flex"]) { flex-wrap: wrap; }
   .nav-right:has(.auth-form[style*="flex"]) { flex-wrap: wrap; width: 100%; }
   .nav-right .auth-form { flex-wrap: wrap; }
 }
