@@ -1,0 +1,28 @@
+.essay-shell {
+  max-width: 1200px;
+  padding-inline: clamp(20px, 5vw, 72px);
+  margin-inline: auto;
+}
+.essay-opening {
+  display: grid;
+  grid-template-columns: 1.28fr minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 82px);
+  margin: 0;
+  padding-block: clamp(28px, 5vw, 72px);
+  border-block: 1px solid var(--rule);
+  text-align: left;
+}
+.essay-opening .kicker { line-height: 1.4; }
+.essay-opening h1 { font-size: clamp(36px, 4.6vw, 70px); letter-spacing: -.05em; }
+.essay-opening h1 span:last-child { font-style: italic; color: var(--accent); }
+.essay-opening figure { border: 1px solid var(--rule); background: var(--cream); padding: 6px; }
+.essay-opening figure img { display: block; width: 100%; height: auto; }
+.essay-opening .reading-tools { margin-inline: 0; }
+main.container { padding-top: clamp(24px, 4vw, 58px); }
+@media (max-width: 800px) {
+  .essay-opening { grid-template-columns: 1fr; gap: 18px; }
+  .essay-opening h1 { font-size: clamp(34px, 8vw, 52px); }
+  .essay-opening figure { width: min(100%, 390px); margin-inline: auto; }
+  .essay-opening .reading-tools { max-width: none; }
+}

@@ -526,12 +526,13 @@
     }
     @media print { .narration-player, .text-size-tools { display: none; } }
   </style>
+  <link rel="stylesheet" href="reader.css">
 </head>
 <body>
 
 <div id="progress-bar"></div>
 
-<div class="container">
+<div class="essay-shell">
   <div class="back-nav">
     <a href="/essays/">← All essays</a>
     <button class="essay-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
@@ -540,7 +541,8 @@
     </button>
   </div>
 
-  <header>
+  <header class="essay-opening">
+    <div class="essay-opening-text">
     <div class="kicker">Essay · Mindfulness &amp; Motivation</div>
     <h1><span>Life When You Win,</span> <span>Life When You Lose</span></h1>
     <p class="read-time">~30 min read</p>
@@ -586,7 +588,12 @@
         </div>
       </div>
     </div>
+    </div>
+    <figure><img src="img/win-lose-coast-restored.jpg" width="1760" height="1760" alt="Two identical photos of the sun over the ocean, captioned life when you win and life when you lose" fetchpriority="high"></figure>
   </header>
+</div>
+
+<main class="container">
 
   <nav class="toc" aria-label="Contents" hidden>
     <details>
@@ -598,7 +605,6 @@
 
   <article>
 
-    <figure><img src="img/win-lose-coast-restored.jpg" width="1760" height="1760" alt="Two identical photos of the sun over the ocean, captioned life when you win and life when you lose" loading="lazy"></figure>
 
     <p>I saw this image randomly on Twitter the other day, in a very different context, but it reminded me of a question about mindfulness that I have been thinking about for some time. Two photos of the same sun over the same ocean. One is captioned "life when you win." The other is captioned "life when you lose." They are identical.</p>
 
@@ -751,7 +757,7 @@
     <ul class="sources"><li>Joan Tollifson, source of "it could not be otherwise": <a href="https://joantollifson.com/writing1.html">joantollifson.com/writing1.html</a></li><li>The quotes from Michael Jordan, Harrison Ford and Warren Buffett are linked where they appear in the text.</li></ul>
 
   </article>
-</div>
+</main>
 
 <footer>
   <div class="container">
