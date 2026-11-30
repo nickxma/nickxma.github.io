@@ -726,7 +726,7 @@
 
     <p>I think this is an important question that does not get discussed enough. In the chart below, the straight line represents someone who sees the core teaching in every possible moment. Awareness is all you need, and life when you win and life when you lose are the same. The curve represents a person's practice, rising toward that line the deeper the practice goes. It approaches the line asymptotically, always closer and never touching. The open question is how close we should want to be to that line.</p>
 
-    <figure class="chart"><img src="img/line-and-curve-v0.29.png" width="1600" height="860" alt="A dashed line at the top, labeled awareness is all you need, whether you win or lose, and a curve of depth of practice rising toward it, always closer, never touching. Three dots on the curve: new to mindfulness, near the bottom, where extrinsic motivation is untouched; deep into practice, partway up, where it loosens its grip; and in the limit, near the line, where it has no target." loading="lazy"></figure>
+    <figure class="chart"><a class="chart-link" href="img/line-and-curve-v0.29.png" aria-label="Enlarge chart"><img src="img/line-and-curve-v0.29.png" width="1600" height="860" alt="A dashed line at the top, labeled awareness is all you need, whether you win or lose, and a curve of depth of practice rising toward it, always closer, never touching. Three dots on the curve: new to mindfulness, near the bottom, where extrinsic motivation is untouched; deep into practice, partway up, where it loosens its grip; and in the limit, near the line, where it has no target." loading="lazy"></a></figure>
 
     <p>Far from the line, getting closer is plainly good. A person who worries about small things suffers for no benefit, and the early lessons of practice take much of that away. I believe this is why the dilemma does not show up until much later in practice. As the curve approaches the line, a person's life begins to look like the life of a monk who has given up worldly ambition. Somewhere between those two extremes, moving closer starts to cost something, and the practice itself does not say where.</p>
 
@@ -756,6 +756,14 @@
 
   </article>
 </main>
+
+<dialog class="chart-dialog" aria-labelledby="chart-label">
+  <form method="dialog">
+    <h2 id="chart-label">Practice and awareness</h2>
+    <button type="submit" autofocus>Close</button>
+  </form>
+  <div class="chart-detail" role="region" aria-label="Scrollable enlarged chart" tabindex="0"></div>
+</dialog>
 
 <dialog class="note-dialog" aria-labelledby="note-label">
   <form method="dialog">
@@ -879,6 +887,21 @@
 </script>
 <script>
 (() => {
+  const chartLink = document.querySelector('.chart-link');
+  const chartDialog = document.querySelector('.chart-dialog');
+  if (typeof chartDialog.showModal === 'function') {
+    chartLink.setAttribute('aria-haspopup', 'dialog');
+    chartLink.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      event.preventDefault();
+      const region = chartDialog.querySelector('.chart-detail');
+      if (!region.firstChild) region.append(chartLink.querySelector('img').cloneNode());
+      chartLink.focus({preventScroll: true});
+      chartDialog.showModal();
+      region.scrollTo(0, 0);
+    });
+  }
+
   const dialog = document.querySelector('.note-dialog');
   if (typeof dialog.showModal !== 'function') return;
   for (const link of document.querySelectorAll('.fn-ref a')) {
