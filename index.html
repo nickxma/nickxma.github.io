@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://paradoxofacceptance.xyz/og-image.jpg">
 <title>Paradox of Acceptance</title>
 <meta name="description" content="The better you get at accepting the present moment, the less threatening the future becomes. That's the point. It's also the problem. Tools, essays, and guided practices for serious practitioners.">
-<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+<script src="/shared/reader-theme.js"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -481,25 +481,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 </footer>
 
 <script>
-/* Theme toggle */
-(function() {
-  var root = document.documentElement;
-  var saved = localStorage.getItem('theme');
-  var btn = document.getElementById('theme-toggle');
-  if (saved === 'dark') root.setAttribute('data-theme', 'dark');
-  btn.setAttribute('aria-pressed', saved === 'dark' ? 'true' : 'false');
-  btn.addEventListener('click', function() {
-    var isDark = root.getAttribute('data-theme') === 'dark';
-    btn.setAttribute('aria-pressed', isDark ? 'false' : 'true');
-    if (isDark) {
-      root.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-    } else {
-      root.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-    }
-  });
-})();
 
 document.querySelector('.index-menu').addEventListener('click', event => {
   if (event.target.closest('a')) document.querySelector('.index-menu').hidePopover();

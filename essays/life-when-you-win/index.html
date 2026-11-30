@@ -15,10 +15,7 @@
   <meta property="og:image" content="https://paradoxofacceptance.xyz/essays/life-when-you-win/img/win-lose-coast-restored.jpg">
       <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://paradoxofacceptance.xyz/essays/life-when-you-win/img/win-lose-coast-restored.jpg">
-  <script>
-    const storedTheme = localStorage.getItem('theme');
-    if (storedTheme === 'dark' || storedTheme === 'light') document.documentElement.dataset.theme = storedTheme;
-  </script>
+  <script src="/shared/reader-theme.js"></script>
   <title>Life When You Win, Life When You Lose</title>
   <meta name="description" content="If this moment is already perfect whether you win or lose, why strive for anything? An essay on the mindfulness motivation dilemma at the heart of non-dual mindfulness practice." />
   <meta property="og:title" content="Life When You Win, Life When You Lose" />
@@ -775,24 +772,6 @@
     if (total > 0) bar.style.width = (scrolled / total * 100) + '%';
   }, { passive: true });
 
-  // Dark mode toggle
-  const toggle = document.getElementById('theme-toggle');
-  const darkPreference = window.matchMedia('(prefers-color-scheme: dark)');
-  function isDark() {
-    const theme = document.documentElement.dataset.theme;
-    return theme ? theme === 'dark' : darkPreference.matches;
-  }
-  function showTheme() {
-    toggle.setAttribute('aria-pressed', String(isDark()));
-  }
-  toggle.addEventListener('click', () => {
-    const theme = isDark() ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
-    showTheme();
-  });
-  darkPreference.addEventListener('change', showTheme);
-  showTheme();
 </script>
 <script>
 (() => {

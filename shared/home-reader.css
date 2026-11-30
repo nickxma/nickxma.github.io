@@ -138,3 +138,8 @@
   font-size: 14px; text-decoration-thickness: 1px; text-underline-offset: 4px;
 }
 @media (max-width: 900px) { .start-paths { gap: 8px; } }
+
+.theme-toggle { min-height: 44px; }
+[data-theme="dark"] { color-scheme: dark; --text-muted: #a8aca2; --text-secondary: #b6bab1; --text-faint: #a1a59c; }
+[data-theme="dark"] .feature { background: #353e34; border-color: #4c5849; }
+[data-theme="dark"] .feature-action { color: #e3ebd7; background: #353e34; }
