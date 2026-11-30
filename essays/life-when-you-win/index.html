@@ -595,7 +595,7 @@
 
   <nav class="toc" aria-label="Contents" hidden>
     <details>
-      <summary>Contents</summary>
+      <summary>Contents <span class="toc-current"></span></summary>
       <div class="toc-label" aria-hidden="true">Contents</div>
       <ol></ol>
     </details>
@@ -808,6 +808,7 @@
   const details = toc.querySelector('details');
   const list = toc.querySelector('ol');
   const header = document.querySelector('header');
+  const sectionName = toc.querySelector('.toc-current');
   const headings = [...document.querySelectorAll('article h2[id]')];
   const wide = window.matchMedia('(min-width: 1180px)');
   let active = null;
@@ -835,6 +836,7 @@
 
     active?.removeAttribute('aria-current');
     active = current;
+    sectionName.textContent = current?.textContent || "";
     if (!active) return;
     active.setAttribute('aria-current', 'location');
 
@@ -852,7 +854,13 @@
   }
 
   list.addEventListener('click', event => {
-    if (!wide.matches && event.target.closest('a')) details.open = false;
+    const link = event.target.closest('a');
+    if (!wide.matches && link) {
+      details.open = false;
+      const heading = document.getElementById(link.hash.slice(1));
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+    }
   });
   wide.addEventListener('change', syncLayout);
   window.addEventListener('scroll', update, {passive: true});

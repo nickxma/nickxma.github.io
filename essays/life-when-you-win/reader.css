@@ -37,3 +37,23 @@ main.container { padding-top: clamp(24px, 4vw, 58px); }
   .back-nav .publication-name { font-size: 17px; gap: 5px; }
   .publication-name::before { width: 19px; }
 }
+
+@media (max-width: 1179px) {
+  .toc {
+    position: sticky;
+    z-index: 5;
+    top: max(4px, env(safe-area-inset-top));
+  }
+  .toc details { background: var(--cream); box-shadow: 0 3px 12px #0000000c; }
+  .toc summary { gap: 12px; }
+  .toc summary::after { flex-shrink: 0; }
+  .toc-current {
+    margin-left: auto;
+    overflow: hidden;
+    color: var(--ink-light);
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .toc ol { max-height: min(48vh, 380px); overflow-y: auto; overscroll-behavior: contain; }
+}
