@@ -26,3 +26,14 @@ main.container { padding-top: clamp(24px, 4vw, 58px); }
   .essay-opening figure { width: min(100%, 390px); margin-inline: auto; }
   .essay-opening .reading-tools { max-width: none; }
 }
+
+.back-nav { gap: 14px; min-height: 70px; padding: 8px 0; }
+.back-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.back-nav .publication-name { gap: 7px; margin-right: auto; color: var(--ink); font: 400 20px Georgia,serif; letter-spacing: -.035em; }
+.publication-name::before { content: ""; width: 25px; aspect-ratio: 1; background: url("/favicon.svg") center / contain; }
+.back-nav .archive-link { color: var(--ink-light); }
+@media (max-width: 580px) {
+  .back-nav { gap: 10px; min-height: 58px; flex-wrap: wrap; }
+  .back-nav .publication-name { font-size: 17px; gap: 5px; }
+  .publication-name::before { width: 19px; }
+}
