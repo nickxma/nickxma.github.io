@@ -34,7 +34,9 @@
 .feature-photo {
   height: 42%;
   margin-inline: -15%;
-  background: url("/essays/life-when-you-win/img/win-lose-coast-restored.jpg") center top / 100% auto;
+  background: url("/essays/life-when-you-win/img/cover-320.webp") center top / 100% auto;
+  background-image: image-set(url("/essays/life-when-you-win/img/cover-320.webp") 1x,
+                              url("/essays/life-when-you-win/img/cover-640.webp") 2x);
 }
 .feature-action {
   display: flex;

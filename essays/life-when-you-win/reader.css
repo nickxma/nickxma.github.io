@@ -90,3 +90,9 @@ main.container { padding-top: clamp(24px, 4vw, 58px); }
 .chart-dialog button { min-height: 44px; background: transparent; color: var(--ink); border: 0; font: 550 14px system-ui,sans-serif; cursor: pointer; }
 .chart-detail { overflow: auto; max-height: calc(90dvh - 64px); background: white; }
 .chart-detail img { display: block; width: 100%; min-width: 820px; height: auto; }
+
+article p > a, article li > a, .note-copy a {
+  text-decoration: underline;
+  text-decoration-thickness: .065em;
+  text-underline-offset: .16em;
+}
