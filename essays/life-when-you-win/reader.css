@@ -57,3 +57,18 @@ main.container { padding-top: clamp(24px, 4vw, 58px); }
   }
   .toc ol { max-height: min(48vh, 380px); overflow-y: auto; overscroll-behavior: contain; }
 }
+
+.fn-ref a { padding: .15em .3em; border-radius: 3px; background: color-mix(in srgb, var(--cream) 86%, var(--accent)); }
+.note-dialog {
+  margin: auto;
+  width: min(520px, calc(100% - 32px)); max-height: 80dvh; overflow: auto;
+  padding: clamp(20px, 3vw, 32px);
+  color: var(--ink); background: var(--cream);
+  border: 1px solid var(--rule); border-top: 3px solid var(--accent);
+  box-shadow: 0 16px 64px #0003;
+}
+.note-dialog::backdrop { background: #18232359; }
+.note-dialog form { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.note-dialog h2 { margin: 0; padding: 0; border: 0; color: var(--accent); font: 600 13px system-ui,sans-serif; }
+.note-dialog button { min-height: 44px; padding-inline: 12px; background: transparent; border: 1px solid var(--rule); border-radius: 4px; color: inherit; cursor: pointer; }
+.note-copy { font: 400 clamp(17px, 2vw, 20px)/1.55 Georgia, serif; }

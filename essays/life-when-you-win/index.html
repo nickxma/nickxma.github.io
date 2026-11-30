@@ -757,6 +757,14 @@
   </article>
 </main>
 
+<dialog class="note-dialog" aria-labelledby="note-label">
+  <form method="dialog">
+    <h2 id="note-label"></h2>
+    <button type="submit" autofocus>Close</button>
+  </form>
+  <div class="note-copy"></div>
+</dialog>
+
 <footer>
   <div class="container">
     <p><a href="/">Paradox of Acceptance</a> · <a href="/essays/">All essays</a></p>
@@ -867,6 +875,29 @@
   window.addEventListener('resize', update);
   toc.hidden = false;
   syncLayout();
+})();
+</script>
+<script>
+(() => {
+  const dialog = document.querySelector('.note-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  for (const link of document.querySelectorAll('.fn-ref a')) {
+    const note = document.getElementById(link.hash.slice(1));
+    if (!note) continue;
+    const label = 'Footnote ' + link.textContent;
+    link.setAttribute('aria-label', label);
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      event.preventDefault();
+      const copy = note.cloneNode(true);
+      copy.querySelector('.fn-back')?.remove();
+      dialog.querySelector('#note-label').textContent = label;
+      dialog.querySelector('.note-copy').replaceChildren(...copy.childNodes);
+      link.focus({preventScroll: true});
+      dialog.showModal();
+    });
+  }
 })();
 </script>
 <script type="module" src="audio/player.js?v=4"></script>
