@@ -12,6 +12,7 @@
   text-wrap: pretty;
 }
 .essay-link {
+  width: min(100%, 26rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
@@ -23,9 +24,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3.5;
-  object-fit: cover;
-  object-position: center 7%;
 }
 .essay-meta, .essay-link p { grid-column: 1 / -1; color: var(--text-secondary); }
 .essay-meta { margin-top: 14px; font-size: 13px; }
