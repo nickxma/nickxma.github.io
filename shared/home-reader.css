@@ -46,7 +46,8 @@
 .nav, .body-layout { max-width: 1352px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 72px); }
 .nav { min-height: 58px; padding-block: 6px; }
 .nav-logo { display: inline-flex; align-items: center; gap: 8px; letter-spacing: -.035em; }
-.nav-logo::before { content: ""; width: 28px; aspect-ratio: 1; background: url("/favicon.svg") center / contain; }
+.nav-logo::before { content: ""; width: 28px; aspect-ratio: 1; background-color: #526346; mask: url("/favicon.svg?v=ouroboros") center / contain no-repeat; }
+[data-theme="dark"] .nav-logo::before { background-color: #b5c8a3; }
 .body-layout { display: block; padding-top: 28px; }
 .nav-right { gap: 6px; }
 @media (max-width: 580px) {

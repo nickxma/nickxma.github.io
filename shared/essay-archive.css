@@ -29,7 +29,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .nav-inner { gap: 4px 18px; padding-block: 10px; }
 .nav-logo, .footer-logo { font: 20px/1.2 var(--serif); letter-spacing: -.035em; }
 .nav-logo { display: inline-flex; gap: 8px; align-items: center; margin-right: auto; min-height: 44px; }
-.nav-logo::before { content: ""; width: 24px; aspect-ratio: 1; background: url('/favicon.svg') center / contain; }
+.nav-logo::before { content: ""; width: 24px; aspect-ratio: 1; background-color: #526346; mask: url("/favicon.svg?v=ouroboros") center / contain no-repeat; }
+[data-theme="dark"] .nav-logo::before { background-color: #b5c8a3; }
 .nav-links, .footer-links { gap: 0 18px; font-size: 14px; }
 .nav-links a, .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .nav-links [aria-current], .nav-links a:hover, .footer-links a:hover, .essay-row:hover .essay-title { text-decoration: underline; text-underline-offset: .2em; }
