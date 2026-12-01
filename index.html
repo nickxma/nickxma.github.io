@@ -69,13 +69,7 @@ a { color: inherit; text-decoration: none; }
 .nav-right { display: flex; align-items: center; gap: 16px; }
 
 /* Theme toggle */
-.theme-toggle { background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; gap: 6px; }
-.toggle-track { width: 40px; height: 22px; background: #DDDDDD; border-radius: 11px; position: relative; transition: background 0.25s; display: block; flex-shrink: 0; }
-[data-theme="dark"] .toggle-track { background: #555555; }
-.toggle-knob { width: 16px; height: 16px; background: #FFFFFF; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
-[data-theme="dark"] .toggle-knob { transform: translateX(18px); background: #EEEEEE; }
-.moon-icon { color: #CCCCCC; flex-shrink: 0; transition: color 0.25s; display: block; }
-[data-theme="dark"] .moon-icon { color: #DDDDDD; }
+.theme-toggle { display: grid; place-items: center; width: 44px; padding: 0; background: transparent; border: 0; color: var(--text-secondary); font: 22px/1 Georgia, serif; cursor: pointer; }
 
 /* Auth */
 .auth-area { display: none; }
@@ -202,7 +196,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 </style>
 <link rel="stylesheet" href="/shared/essay-drafts.css">
-<link rel="stylesheet" href="/shared/home-reader.css?v=3">
+<link rel="stylesheet" href="/shared/home-reader.css?v=4">
 </head>
 <body>
 
@@ -211,8 +205,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   <a href="/" class="nav-logo">Paradox of Acceptance</a>
   <div class="nav-right">
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-    <span class="toggle-track"><span class="toggle-knob"></span></span>
-    <svg class="moon-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <span aria-hidden="true">◐</span>
   </button>
   <div class="auth-area" id="auth-area">
     <div class="auth-prompt" id="auth-prompt">
@@ -246,7 +239,15 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
       <!-- About -->
       <section id="about">
         <h1 class="about-headline">The better you get at accepting the present moment, the less threatening the future becomes. That's the point. It's also the problem.</h1>
-        <a class="essay-link" href="/essays/life-when-you-win/">Life When You Win, Life When You Lose</a>
+        <a class="essay-link" href="/essays/life-when-you-win/" aria-labelledby="lead-essay-title" aria-describedby="lead-essay-meta lead-essay-summary">
+          <img class="essay-landscape" src="/essays/life-when-you-win/img/cover-640.webp"
+               srcset="/essays/life-when-you-win/img/cover-320.webp 320w, /essays/life-when-you-win/img/cover-640.webp 640w"
+               sizes="(max-width: 760px) 95vw, 38vw" width="640" height="640" alt="">
+          <span class="essay-meta" id="lead-essay-meta">Featured essay · 30 min read</span>
+          <h2 id="lead-essay-title">Life When You Win, Life When You Lose</h2>
+          <span class="essay-arrow" aria-hidden="true">→</span>
+          <p id="lead-essay-summary">If this moment is already perfect whether you win or lose, why strive for anything?</p>
+        </a>
       </section>
 
       <!-- Where to start -->
