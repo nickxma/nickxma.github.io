@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.svg?v=ouroboros" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ouroboros">
 <link rel="manifest" href="/site.webmanifest?v=ouroboros">
-<meta name="theme-color" content="#faf8f4">
+<meta name="theme-color" content="#fbfaf7">
 <link rel="canonical" href="https://paradoxofacceptance.xyz/">
 <link rel="alternate" type="application/atom+xml" title="Paradox of Acceptance" href="/feed.xml">
 <meta property="og:site_name" content="Paradox of Acceptance">
@@ -28,36 +28,57 @@
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 :root {
-  --bg: #faf8f4;
-  --bg-hover: #f3f0ea;
-  --bg-input: #FFFFFF;
-  --text-primary: #2c2c2c;
-  --text-secondary: #555555;
-  --text-muted: #69655e;
-  --text-faint: #666666;
-  --border: #e2ddd6;
-  --border-mid: #d6d0c6;
-  --border-strong: #c8c1b5;
-  --btn-bg: #5a6b4e;
-  --btn-text: #FFFFFF;
-  --btn-bg-hover: #4a5a40;
-  --accent: #566849;
+  --bg: #fbfaf7;
+  --bg-hover: #f1efea;
+  --bg-input: #ffffff;
+  --text-primary: #292724;
+  --text-secondary: #504e52;
+  --text-muted: #625f65;
+  --text-faint: #605d63;
+  --border: #dedbd6;
+  --border-mid: #c9c5c2;
+  --border-strong: #aea9aa;
+  --accent: #3d478e;
+  --btn-bg: #364080;
+  --btn-text: #fff;
+  --btn-bg-hover: #262e68;
+  --feature-bg: #e0e5fa;
+  --feature-text: #292e56;
+  --feature-muted: #485071;
+  --apricot: #fae1cc;
+  --sky: #e6eff6;
+  --lilac: #ece9f5;
+  --blush: #f8e9e3;
+  --success-bg: #def2db;
+  --success-text: #345837;
+  --error-text: #912727;
 }
 [data-theme="dark"] {
-  --bg: #111111;
-  --bg-hover: #1A1A1A;
-  --bg-input: #1C1C1C;
-  --text-primary: #EEEEEE;
-  --text-secondary: #888888;
-  --text-muted: #555555;
-  --text-faint: #777777;
-  --border: #222222;
-  --border-mid: #2A2A2A;
-  --border-strong: #333333;
-  --btn-bg: #EEEEEE;
-  --btn-text: #111111;
-  --btn-bg-hover: #CCCCCC;
-  --accent: #a4b594;
+  color-scheme: dark;
+  --bg: #1c1c21;
+  --bg-hover: #25252c;
+  --bg-input: #28282f;
+  --text-primary: #f3efe9;
+  --text-secondary: #cac7cd;
+  --text-muted: #b5b1b9;
+  --text-faint: #bcb8c0;
+  --border: #3e3d45;
+  --border-mid: #5d5b65;
+  --border-strong: #77737d;
+  --accent: #bcc6ff;
+  --btn-bg: #c2cbff;
+  --btn-text: #202440;
+  --btn-bg-hover: #dce1ff;
+  --feature-bg: #2c314a;
+  --feature-text: #e5e8ff;
+  --feature-muted: #c5cbe4;
+  --apricot: #544039;
+  --sky: #27323d;
+  --lilac: #312e40;
+  --blush: #3e302f;
+  --success-bg: #29392b;
+  --success-text: #bfdcba;
+  --error-text: #ffb1ac;
 }
 
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text-primary); }
@@ -83,7 +104,7 @@ a { color: inherit; text-decoration: none; }
 .auth-submit-btn:hover { background: var(--btn-bg-hover); }
 .auth-toggle-btn { font-size: 12px; color: var(--text-muted); cursor: pointer; background: none; border: none; font-family: inherit; }
 .auth-toggle-btn:hover { color: var(--text-faint); }
-.auth-error { font-size: 12px; color: #DC2626; }
+.auth-error { font-size: 12px; color: var(--error-text); }
 .auth-user { display: none; align-items: center; gap: 12px; }
 .user-email { font-size: 13px; color: var(--text-faint); }
 .sign-out-btn { font-size: 12px; color: var(--text-muted); cursor: pointer; background: none; border: none; font-family: inherit; }
@@ -119,7 +140,7 @@ a { color: inherit; text-decoration: none; }
 /* Status tag */
 .status-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; border: 1px solid var(--border-mid); font-size: 11px; font-weight: 500; color: var(--text-muted); }
 .status-tag svg { display: none; }
-.tool-card.completed .status-tag { background: #ECFDF5; border-color: #ECFDF5; color: #22C55E; }
+.tool-card.completed .status-tag { background: var(--success-bg); border-color: var(--success-bg); color: var(--success-text); }
 .tool-card.completed .status-tag svg { display: block; }
 .status-tag-text::after { content: 'Not started'; }
 .tool-card.completed .status-tag-text::after { content: 'Completed'; }
@@ -155,8 +176,8 @@ a { color: inherit; text-decoration: none; }
 .subscribe-btn:hover { background: var(--btn-bg-hover); }
 .subscribe-btn:disabled { background: var(--text-muted); cursor: default; }
 .subscribe-msg { font-size: 13px; margin-top: 12px; min-height: 20px; }
-.subscribe-msg.success { color: #22C55E; }
-.subscribe-msg.error { color: #DC2626; }
+.subscribe-msg.success { color: var(--success-text); }
+.subscribe-msg.error { color: var(--error-text); }
 
 /* Accessibility */
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 2px; }
@@ -196,7 +217,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 }
 </style>
 <link rel="stylesheet" href="/shared/essay-drafts.css">
-<link rel="stylesheet" href="/shared/home-reader.css?v=section-layout">
+<link rel="stylesheet" href="/shared/home-reader.css?v=pastel-spread">
 </head>
 <body>
 
@@ -242,17 +263,20 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
       </section>
 
       <section id="featured-essay" aria-labelledby="lead-essay-title">
-        <div class="lead-story">
-          <p class="essay-meta" id="lead-essay-meta">Featured essay <span>30 min read</span></p>
-          <h2 id="lead-essay-title"><a class="essay-link" href="/essays/life-when-you-win/">Life When You Win,<br> Life When You Lose <span class="essay-arrow" aria-hidden="true">→</span></a></h2>
-          <p id="lead-essay-summary">If this moment is already perfect whether you win or lose, why strive for anything?</p>
+        <div class="essay-spread">
+          <div class="lead-story">
+            <p class="essay-meta" id="lead-essay-meta">Featured essay <span>30 min read</span></p>
+            <h2 id="lead-essay-title"><a class="essay-link" href="/essays/life-when-you-win/">Life When You Win,<br> <i>Life When You Lose</i></a></h2>
+            <p id="lead-essay-summary">If this moment is already perfect whether you win or lose, why strive for anything?</p>
+            <span class="essay-action" aria-hidden="true">Read essay <span>→</span></span>
+          </div>
+          <a class="lead-image-link" href="/essays/life-when-you-win/" aria-labelledby="lead-essay-title" tabindex="-1">
+            <img class="essay-landscape" src="/essays/life-when-you-win/img/cover-640.webp"
+                 srcset="/essays/life-when-you-win/img/cover-320.webp 320w, /essays/life-when-you-win/img/cover-640.webp 640w"
+                 sizes="(max-width: 620px) min(75vw, 320px), min(30vw, 320px)" width="640" height="640"
+                 alt="The same coastal sunset twice, captioned ‘life when you win’ above and ‘life when you lose’ below.">
+          </a>
         </div>
-        <a class="lead-image-link" href="/essays/life-when-you-win/" aria-labelledby="lead-essay-title" tabindex="-1">
-          <img class="essay-landscape" src="/essays/life-when-you-win/img/cover-640.webp"
-               srcset="/essays/life-when-you-win/img/cover-320.webp 320w, /essays/life-when-you-win/img/cover-640.webp 640w"
-               sizes="(max-width: 620px) min(90vw, 360px), min(35vw, 320px)" width="640" height="640"
-               alt="The same coastal sunset twice, captioned ‘life when you win’ above and ‘life when you lose’ below.">
-        </a>
       </section>
 
       <!-- Where to start -->
@@ -300,42 +324,42 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
             <div class="tool-title">What Kind of Meditator Are You?</div>
             <div class="tool-meta">Quiz &middot; 7 questions</div>
             <div class="tool-desc">Seven questions about how you practice — not how you think you should. Get matched to one of six practitioner profiles.</div>
-            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('meditation-quiz')">Restart</button></div>
+            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('meditation-quiz')">Restart</button></div>
           </a>
 
           <a href="/meditation-debates/" class="tool-card" data-tool="meditation-debates">
             <div class="tool-title">5 Debates the Field Can't Settle</div>
             <div class="tool-meta">Interactive &middot; 5 debates</div>
             <div class="tool-desc">Five questions with no consensus. Serious practitioners land in different places. Pick a side and see where you sit.</div>
-            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('meditation-debates')">Restart</button></div>
+            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('meditation-debates')">Restart</button></div>
           </a>
 
           <a href="/teacher-debates/" class="tool-card" data-tool="teacher-debates">
             <div class="tool-title">26 Teachers, Mapped</div>
             <div class="tool-meta">Interactive &middot; 26 teachers</div>
             <div class="tool-desc">Where 26 teachers land on the questions they can't agree on. The map matters because the disagreements are real.</div>
-            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('teacher-debates')">Restart</button></div>
+            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('teacher-debates')">Restart</button></div>
           </a>
 
           <a href="/concept-explorer/" class="tool-card" data-tool="concept-explorer">
             <div class="tool-title">The Nature of Experience</div>
             <div class="tool-meta">Interactive &middot; 3 concepts</div>
             <div class="tool-desc">Three concepts that make sense on paper and get tangled the moment you look closely. Awareness, appearances, the sense of a watcher. They're not as separate as they seem.</div>
-            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('concept-explorer')">Restart</button></div>
+            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('concept-explorer')">Restart</button></div>
           </a>
 
           <a href="/meditation-recommender/" class="tool-card" data-tool="meditation-recommender">
             <div class="tool-title">What Should I Practice Next?</div>
             <div class="tool-meta">Interactive</div>
             <div class="tool-desc">What you're looking for, what you've tried, where you get stuck. One concrete recommendation.</div>
-            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('meditation-recommender')">Restart</button></div>
+            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('meditation-recommender')">Restart</button></div>
           </a>
 
           <a href="/mindfulness-fit/" class="tool-card" data-tool="mindfulness-fit">
             <div class="tool-title">Should You Get Into Mindfulness?</div>
             <div class="tool-meta">Assessment</div>
             <div class="tool-desc">Most mindfulness content assumes the answer is yes. This tool doesn't.</div>
-            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('mindfulness-fit')">Restart</button></div>
+            <div><span class="status-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span class="status-tag-text"></span></span><button class="restart-btn" onclick="event.preventDefault();event.stopPropagation();restartTool('mindfulness-fit')">Restart</button></div>
           </a>
 
         </div>
@@ -415,7 +439,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 </div>
 
 <!-- Acceptance Pass CTA -->
-<section style="text-align:center;padding:64px 24px;">
+<section class="membership" style="text-align:center;padding:64px 24px;">
   <div style="font-size:12px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">Membership</div>
   <div style="font-family:Georgia,serif;font-size:28px;color:var(--text-primary);margin-bottom:12px;">Acceptance Pass</div>
   <p style="font-size:15px;color:var(--text-secondary);line-height:1.65;max-width:440px;margin:0 auto 24px;">A free membership credential on Ethereum. Unlock members-only practices and deeper material.</p>
