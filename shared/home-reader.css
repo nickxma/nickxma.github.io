@@ -69,11 +69,20 @@
 .essay-spread:has(a:is(:hover,:focus-visible)) .essay-action { border-bottom-width: 2px; padding-bottom: 3px; }
 .lead-image-link {
   display: grid;
-  place-items: center;
-  padding: clamp(22px, 2.5vw, 38px);
-  background: var(--poa-apricot);
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: clamp(24px, 2.4vw, 38px);
+  color: var(--poa-feature-muted);
+  text-decoration: none;
 }
-.essay-landscape { display: block; width: min(100%, 320px); height: auto; }
+.lead-image-link figure { margin: 0; width: min(100%, 340px); }
+.essay-landscape { display: block; width: 100%; height: auto; }
+.lead-image-link figcaption {
+  margin-top: 5px;
+  text-align: center;
+  font: italic 15px/1.35 Georgia, serif;
+}
 #start { border-top: 0; }
 
 .directory-header {
@@ -110,7 +119,7 @@
   .lead-story { padding: 26px 22px; }
   #lead-essay-title { margin: 15px 0 12px; }
   .essay-action { margin-top: 16px; }
-  .lead-image-link { padding: 22px; }
+  .lead-image-link { padding: 0 22px 26px; gap: 15px; }
   .directory-header { display: block; padding-bottom: 16px; }
   .directory-note { margin-top: 8px; }
 }
