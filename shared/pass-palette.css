@@ -1,3 +1,5 @@
+/* The deployed Pass bundle sets account control colors inline. */
+.nav button { color: var(--poa-text-secondary) !important; }
 body, .pass-headline, .nav-logo, .footer-logo, .members-content h3,
 .nav-links a:is(.active,:hover), .footer-links a:hover { color: var(--poa-text-primary); }
 body { background: var(--poa-bg); }
