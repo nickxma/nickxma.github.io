@@ -1,0 +1,15 @@
+body, .pass-headline, .nav-logo, .footer-logo, .members-content h3,
+.nav-links a:is(.active,:hover), .footer-links a:hover { color: var(--poa-text-primary); }
+body { background: var(--poa-bg); }
+.nav-links a, .footer-links a, .pass-subtitle, .pass-card-text, .members-content,
+.members-content blockquote, .btn-secondary { color: var(--poa-text-secondary); }
+.pass-card-label, .members-label, .mint-stats, .status-line { color: var(--poa-text-muted); }
+.pass-card { background: var(--poa-feature-bg); border-color: var(--poa-border); }
+.btn-primary { background: var(--poa-btn-bg); color: var(--poa-btn-text); }
+.btn-primary:hover { background: var(--poa-btn-bg-hover); }
+.btn-primary:disabled { background: var(--poa-text-muted); }
+.divider, .footer, .members-content blockquote, .btn-secondary { border-color: var(--poa-border-mid); }
+.btn-secondary:hover { border-color: var(--poa-accent); color: var(--poa-accent); }
+.member-badge { background: var(--poa-success-bg); color: var(--poa-success-text); }
+.status-line.success { color: var(--poa-success-text); }
+.status-line.error { color: var(--poa-error-text); }

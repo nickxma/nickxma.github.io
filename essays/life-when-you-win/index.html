@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<link rel="stylesheet" href="/shared/palette.css?v=1">
+<script src="/shared/reader-theme.js?v=app-pastels"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="icon" href="/favicon.ico?v=ouroboros" sizes="32x32">
-  <link rel="icon" href="/favicon.svg?v=ouroboros" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ouroboros">
-  <link rel="manifest" href="/site.webmanifest?v=ouroboros">
-  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="/favicon.ico?v=pastel" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=pastel" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=pastel">
+  <link rel="manifest" href="/site.webmanifest?v=pastel">
+  <meta name="theme-color" content="#fbfaf7">
   <link rel="canonical" href="https://paradoxofacceptance.xyz/essays/life-when-you-win/">
   <link rel="alternate" type="application/atom+xml" title="Paradox of Acceptance" href="/feed.xml">
   <meta property="og:site_name" content="Paradox of Acceptance">
@@ -15,7 +17,6 @@
   <meta property="og:image" content="https://paradoxofacceptance.xyz/essays/life-when-you-win/img/win-lose-coast-restored.jpg">
       <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://paradoxofacceptance.xyz/essays/life-when-you-win/img/win-lose-coast-restored.jpg">
-  <script src="/shared/reader-theme.js"></script>
   <title>Life When You Win, Life When You Lose</title>
   <meta name="description" content="If this moment is already perfect whether you win or lose, why strive for anything? An essay on the mindfulness motivation dilemma at the heart of non-dual mindfulness practice." />
   <meta property="og:title" content="Life When You Win, Life When You Lose" />
@@ -25,12 +26,12 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cream: #faf8f4;
-      --accent: #446781;
+      --cream: var(--poa-bg);
+      --accent: var(--poa-accent);
       --accent-soft: color-mix(in srgb, var(--accent) 60%, var(--cream));
-      --ink: #2c2c2c;
-      --ink-light: #555;
-      --rule: #e2ddd6;
+      --ink: var(--poa-text-primary);
+      --ink-light: var(--poa-text-secondary);
+      --rule: var(--poa-border);
     }
 
     html { scroll-behavior: smooth; }
@@ -144,19 +145,19 @@
     footer a:hover { text-decoration: underline; }
 
     /* Dark mode */
-    [data-theme="dark"] body { background: #111111; color: #EEEEEE; }
-    [data-theme="dark"] { color-scheme: dark; --accent: #9abed8; --cream: #111111; --ink: #EEEEEE; --ink-light: #888888; --rule: #2A2A2A; }
-    [data-theme="dark"] footer p { color: #666666; }
+    [data-theme="dark"] body { background: var(--poa-bg); color: var(--poa-text-primary); }
+    [data-theme="dark"] { color-scheme: dark; --accent: var(--poa-accent); --cream: var(--poa-bg); --ink: var(--poa-text-primary); --ink-light: var(--poa-text-secondary); --rule: var(--poa-border); }
+    [data-theme="dark"] footer p { color: var(--poa-text-muted); }
 
     /* Dark mode toggle */
     .essay-toggle { min-height: 44px; background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 7px; }
     .essay-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 9px; }
-    .toggle-track { width: 40px; height: 22px; background: #DDDDDD; border-radius: 11px; position: relative; transition: background 0.25s; display: block; flex-shrink: 0; }
-    .essay-toggle[aria-pressed="true"] .toggle-track { background: #555555; }
-    .toggle-knob { width: 16px; height: 16px; background: #FFFFFF; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+    .toggle-track { width: 40px; height: 22px; background: var(--poa-border-mid); border-radius: 11px; position: relative; transition: background 0.25s; display: block; flex-shrink: 0; }
+    .essay-toggle[aria-pressed="true"] .toggle-track { background: var(--poa-btn-bg); }
+    .toggle-knob { width: 16px; height: 16px; background: var(--poa-btn-text); border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
     .essay-toggle[aria-pressed="true"] .toggle-knob { transform: translateX(18px); }
-    .moon-icon { color: #CCCCCC; flex-shrink: 0; transition: color 0.25s; }
-    .essay-toggle[aria-pressed="true"] .moon-icon { color: #DDDDDD; }
+    .moon-icon { color: var(--poa-text-muted); flex-shrink: 0; transition: color 0.25s; }
+    .essay-toggle[aria-pressed="true"] .moon-icon { color: var(--poa-text-muted); }
 
     .read-time {
       margin: 14px 0 0;
@@ -213,7 +214,7 @@
     article figure { margin: 2.2em 0; }
     article figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
     article figure:first-child { margin-top: 0; }
-    article figure.chart img { background: #fff; padding: 8px; }
+    article figure.chart img { background: var(--poa-bg); padding: 8px; }
     article h3 { font-size: 1.05em; margin: 2em 0 0.6em; line-height: 1.4; }
     article ol.positions { margin: 1.2em 0 1.6em 1.4em; }
     article ol.positions li { margin-bottom: 0.9em; padding-left: 0.3em; }
@@ -242,10 +243,10 @@
     }
     /* Follow the reader's system dark mode unless they picked light */
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --accent: #9abed8; --cream: #111111; --ink: #E8E6E1; --ink-light: #8a8a86; --rule: #2A2A2A; color-scheme: dark; }
-      :root:not([data-theme="light"]) body { background: #111111; color: #E8E6E1; }
+      :root:not([data-theme="light"]) { --accent: var(--poa-accent); --cream: var(--poa-bg); --ink: var(--poa-text-primary); --ink-light: var(--poa-text-secondary); --rule: var(--poa-border); color-scheme: dark; }
+      :root:not([data-theme="light"]) body { background: var(--poa-bg); color: var(--poa-text-primary); }
     }
-    [data-theme="dark"] body { color: #E8E6E1; }
+    [data-theme="dark"] body { color: var(--poa-text-primary); }
     .toc {
       margin: 0 0 26px;
       font: 13px/1.4 system-ui, sans-serif;
@@ -511,7 +512,7 @@
     }
     .narration-player [data-close] { font-size: 22px; }
     .narration-player [role="status"] { margin: 6px 0 0; }
-    ::highlight(narration-word) { color: #262516; background-color: #f3dc91; }
+    ::highlight(narration-word) { color: var(--poa-text-primary); background-color: var(--poa-apricot); }
     @media (max-width: 520px) {
       .reading-tools { margin-top: 18px; }
       .text-size-tools { flex-direction: column; gap: 3px; }
@@ -523,7 +524,7 @@
     }
     @media print { .narration-player, .text-size-tools { display: none; } }
   </style>
-  <link rel="stylesheet" href="reader.css?v=ouroboros">
+  <link rel="stylesheet" href="reader.css?v=app-pastels-ouroboros">
 </head>
 <body>
 

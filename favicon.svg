@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Paradox of Acceptance — ouroboros</title>
-  <style>path{fill:#526346}@media(prefers-color-scheme:dark){path{fill:#b5c8a3}}</style>
+  <style>path{fill:#3d478e}@media(prefers-color-scheme:dark){path{fill:#bcc6ff}}</style>
   <path fill-rule="evenodd" d="M49 20c7 5 11 13 10 21-2 13-14 22-28 21C15 61 3 49 3 33 3 17 16 4 32 4c5 0 10 1 14 4 4 0 7 2 9 5l4 8c.6 1.3-.5 2.4-1.8 1.8L48 18l4 7c.7 1.3-.4 2.4-1.8 1.7-5-2-8-5-9-9-3-2-6-3-10-3-10 0-18 8-18 19 0 11 9 20 20 20 11 1 21-7 22-18 .5-6-2-11-6.2-15.7Z M51.2 13.4a2.2 2.2 0 1 1-4.4 0 2.2 2.2 0 1 1 4.4 0Z"/>
 </svg>

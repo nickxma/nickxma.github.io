@@ -8,7 +8,7 @@
 .content-sections > section {
   padding: clamp(36px, 4vw, 60px) var(--home-gutter);
 }
-.content-sections > section + section { border-top: 1px solid var(--border); }
+.content-sections > section + section { border-top: 1px solid var(--poa-border); }
 
 #about { padding-block: clamp(34px, 4.2vw, 64px); }
 .about-headline {
@@ -24,8 +24,8 @@
 .essay-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  background: var(--feature-bg);
-  color: var(--feature-text);
+  background: var(--poa-feature-bg);
+  color: var(--poa-feature-text);
 }
 .lead-story {
   position: relative;
@@ -37,7 +37,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px 14px;
-  color: var(--feature-muted);
+  color: var(--poa-feature-muted);
   font-size: 13px;
   font-weight: 600;
 }
@@ -50,7 +50,7 @@
 .essay-link::after { content: ""; position: absolute; inset: 0; }
 #lead-essay-summary {
   max-width: 40ch;
-  color: var(--feature-muted);
+  color: var(--poa-feature-muted);
   font-size: clamp(16px, 1.15vw, 18px);
   line-height: 1.5;
 }
@@ -61,7 +61,7 @@
   margin-top: 22px;
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;
-  color: var(--accent);
+  color: var(--poa-accent);
   font-size: 14px;
   font-weight: 600;
 }
@@ -71,7 +71,7 @@
   display: grid;
   place-items: center;
   padding: clamp(22px, 2.5vw, 38px);
-  background: var(--apricot);
+  background: var(--poa-apricot);
 }
 .essay-landscape { display: block; width: min(100%, 320px); height: auto; }
 #start { border-top: 0; }
@@ -83,27 +83,27 @@
   justify-content: space-between;
   gap: 8px 24px;
   padding-bottom: 22px;
-  border-bottom: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--poa-border-strong);
 }
 .directory-heading { font: 400 clamp(30px, 2.8vw, 42px)/1.1 Georgia, serif; letter-spacing: -.035em; }
-.directory-note { color: var(--text-faint); font-size: 14px; line-height: 1.5; }
+.directory-note { color: var(--poa-text-faint); font-size: 14px; line-height: 1.5; }
 .start-paths { gap: 12px; margin-top: 20px; }
-.start-path { padding: clamp(18px, 1.9vw, 28px); border: 0; background: var(--sky); }
-.start-path:nth-child(2) { background: var(--lilac); }
-.start-path:nth-child(3) { background: var(--blush); }
+.start-path { padding: clamp(18px, 1.9vw, 28px); border: 0; background: var(--poa-sky); }
+.start-path:nth-child(2) { background: var(--poa-lilac); }
+.start-path:nth-child(3) { background: var(--poa-blush); }
 .start-path-label { font: 400 23px/1.2 Georgia, serif; letter-spacing: -.022em; }
 .start-path-desc { margin: 8px 0; font-size: 15px; max-width: 40ch; }
 .start-path-links { gap: 0 16px; }
 .start-path-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-underline-offset: 4px; }
 
-#tools, #more { background: var(--bg-hover); }
-.section-label { margin-bottom: 24px; font: 400 clamp(26px, 2.2vw, 34px)/1.1 Georgia, serif; color: var(--text-primary); text-transform: none; letter-spacing: -.025em; }
-.more-card { background: var(--bg); }
+#tools, #more { background: var(--poa-bg-hover); }
+.section-label { margin-bottom: 24px; font: 400 clamp(26px, 2.2vw, 34px)/1.1 Georgia, serif; color: var(--poa-text-primary); text-transform: none; letter-spacing: -.025em; }
+.more-card { background: var(--poa-bg); }
 
-.tool-card:hover, .more-card:hover { background: var(--lilac); }
-.start-path-links a { color: var(--accent); text-decoration-color: currentColor; }
-.membership { background: var(--sky); }
-.subscribe-section { background: var(--bg); }
+.tool-card:hover, .more-card:hover { background: var(--poa-lilac); }
+.start-path-links a { color: var(--poa-accent); text-decoration-color: currentColor; }
+.membership { background: var(--poa-sky); }
+.subscribe-section { background: var(--poa-bg); }
 
 @media (max-width: 620px) {
   .essay-spread { grid-template-columns: 1fr; }
@@ -117,7 +117,7 @@
 
 .nav { min-height: 58px; padding-block: 6px; }
 .nav-logo { display: inline-flex; align-items: center; gap: 8px; letter-spacing: -.035em; }
-.nav-logo::before { content: ""; width: 28px; aspect-ratio: 1; background-color: var(--accent); mask: url("/favicon.svg?v=ouroboros") center / contain no-repeat; }
+.nav-logo::before { content: ""; width: 28px; aspect-ratio: 1; background-color: var(--poa-accent); mask: url("/favicon.svg?v=ouroboros") center / contain no-repeat; }
 
 .nav-right { gap: 6px; }
 @media (max-width: 580px) {

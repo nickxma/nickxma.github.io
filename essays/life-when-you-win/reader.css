@@ -16,7 +16,7 @@
 .essay-opening .kicker { line-height: 1.4; }
 .essay-opening h1 { font-size: clamp(36px, 4.6vw, 70px); letter-spacing: -.05em; }
 .essay-opening h1 span:last-child { font-style: italic; color: var(--accent); }
-.essay-opening figure { border: 1px solid var(--rule); background: var(--cream); padding: 6px; }
+.essay-opening figure { border: 0; background: var(--poa-apricot); padding: clamp(10px, 2vw, 24px); }
 .essay-opening figure img { display: block; width: 100%; height: auto; }
 .essay-opening .reading-tools { margin-inline: 0; }
 main.container { padding-top: clamp(24px, 4vw, 58px); }
@@ -30,8 +30,7 @@ main.container { padding-top: clamp(24px, 4vw, 58px); }
 .back-nav { gap: 14px; min-height: 70px; padding: 8px 0; }
 .back-nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .back-nav .publication-name { gap: 7px; margin-right: auto; color: var(--ink); font: 400 20px Georgia,serif; letter-spacing: -.035em; }
-.publication-name::before { content: ""; width: 25px; aspect-ratio: 1; background-color: #526346; mask: url("/favicon.svg?v=ouroboros") center / contain no-repeat; }
-[data-theme="dark"] .publication-name::before { background-color: #b5c8a3; }
+.publication-name::before { content: ""; width: 25px; aspect-ratio: 1; background-color: var(--poa-accent); mask: url("/favicon.svg?v=ouroboros") center / contain no-repeat; }
 .back-nav .archive-link { color: var(--ink-light); }
 @media (max-width: 580px) {
   .back-nav { gap: 10px; min-height: 58px; flex-wrap: wrap; }

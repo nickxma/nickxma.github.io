@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="stylesheet" href="/shared/palette.css?v=1">
+<script src="/shared/reader-theme.js?v=app-pastels"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="/favicon.ico?v=ouroboros" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=ouroboros" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ouroboros">
+<link rel="icon" href="/favicon.ico?v=pastel" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=pastel" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=pastel">
 <meta name="robots" content="noindex">
 <title>Page not found — Paradox of Acceptance</title>
-<script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
 <style>
-  :root { --bg: #faf8f4; --ink: #2c2c2c; --muted: #666; --accent: #5a6b4e; }
-  [data-theme="dark"] { --bg: #1a1a18; --ink: #e8e4dc; --muted: #9a958c; --accent: #a4b594; }
+  :root { --bg: var(--poa-bg); --ink: var(--poa-text-primary); --muted: #666; --accent: var(--poa-accent); }
+  [data-theme="dark"] { --bg: var(--poa-bg); --ink: var(--poa-text-primary); --muted: #9a958c; --accent: var(--poa-accent); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
   main { max-width: 520px; }

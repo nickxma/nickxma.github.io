@@ -3,12 +3,14 @@
 <head>
 <meta name="robots" content="noindex">
   <meta charset="UTF-8" />
+<link rel="stylesheet" href="/shared/palette.css?v=1">
+<script src="/shared/reader-theme.js?v=app-pastels"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/favicon.ico?v=ouroboros" sizes="32x32">
-  <link rel="icon" href="/favicon.svg?v=ouroboros" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=ouroboros">
-  <link rel="manifest" href="/site.webmanifest?v=ouroboros">
-  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="/favicon.ico?v=pastel" sizes="32x32">
+  <link rel="icon" href="/favicon.svg?v=pastel" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=pastel">
+  <link rel="manifest" href="/site.webmanifest?v=pastel">
+  <meta name="theme-color" content="#fbfaf7">
   <link rel="canonical" href="https://paradoxofacceptance.xyz/essays/when-to-quit/">
   <link rel="alternate" type="application/atom+xml" title="Paradox of Acceptance" href="/feed.xml">
   <meta property="og:site_name" content="Paradox of Acceptance">
@@ -18,7 +20,6 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://paradoxofacceptance.xyz/og-image.jpg?v=ouroboros">
-  <script>if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
   <title>When to Quit: The Exit Conditions Mindfulness Never Names</title>
   <meta name="description" content="The mindfulness world has no vocabulary for stopping. This essay names the legitimate exit conditions — the ones almost no teacher will state clearly." />
   <meta property="og:title" content="When to Quit: The Exit Conditions Mindfulness Never Names" />
@@ -28,13 +29,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --cream: #faf8f4;
-      --sage: #7d8c6e;
-      --sage-light: #a4b594;
-      --sage-dark: #5a6b4e;
-      --ink: #2c2c2c;
-      --ink-light: #555;
-      --rule: #e2ddd6;
+      --cream: var(--poa-bg);
+      --sage: var(--poa-accent);
+      --sage-light: var(--poa-accent);
+      --sage-dark: var(--poa-accent);
+      --ink: var(--poa-text-primary);
+      --ink-light: var(--poa-text-secondary);
+      --rule: var(--poa-border);
     }
 
     html { scroll-behavior: smooth; }
@@ -149,18 +150,18 @@
     footer a:hover { text-decoration: underline; }
 
     /* Dark mode */
-    [data-theme="dark"] body { background: #111111; color: #EEEEEE; }
-    [data-theme="dark"] { --cream: #111111; --ink: #EEEEEE; --ink-light: #888888; --rule: #2A2A2A; }
-    [data-theme="dark"] footer p { color: #666666; }
+    [data-theme="dark"] body { background: var(--poa-bg); color: var(--poa-text-primary); }
+    [data-theme="dark"] { --cream: var(--poa-bg); --ink: var(--poa-text-primary); --ink-light: var(--poa-text-secondary); --rule: var(--poa-border); }
+    [data-theme="dark"] footer p { color: var(--poa-text-muted); }
 
     /* Dark mode toggle */
     .essay-toggle { position: fixed; top: 20px; right: 24px; z-index: 100; background: none; border: none; cursor: pointer; padding: 2px; display: flex; align-items: center; gap: 6px; }
-    .toggle-track { width: 40px; height: 22px; background: #DDDDDD; border-radius: 11px; position: relative; transition: background 0.25s; display: block; flex-shrink: 0; }
-    [data-theme="dark"] .toggle-track { background: #555555; }
-    .toggle-knob { width: 16px; height: 16px; background: #FFFFFF; border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+    .toggle-track { width: 40px; height: 22px; background: var(--poa-border-mid); border-radius: 11px; position: relative; transition: background 0.25s; display: block; flex-shrink: 0; }
+    [data-theme="dark"] .toggle-track { background: var(--poa-btn-bg); }
+    .toggle-knob { width: 16px; height: 16px; background: var(--poa-btn-text); border-radius: 50%; position: absolute; top: 3px; left: 3px; transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
     [data-theme="dark"] .toggle-knob { transform: translateX(18px); }
-    .moon-icon { color: #CCCCCC; flex-shrink: 0; transition: color 0.25s; }
-    [data-theme="dark"] .moon-icon { color: #DDDDDD; }
+    .moon-icon { color: var(--poa-text-muted); flex-shrink: 0; transition: color 0.25s; }
+    [data-theme="dark"] .moon-icon { color: var(--poa-text-primary); }
 
     /* ─── Font size controls ─── */
     .font-size-btn { background: none; border: none; cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--ink-light); padding: 0 2px; line-height: 1; transition: color 0.15s; letter-spacing: 0.02em; }
@@ -313,19 +314,6 @@
     const total = document.body.scrollHeight - window.innerHeight;
     if (total > 0) bar.style.width = (scrolled / total * 100) + '%';
   }, { passive: true });
-
-  // Dark mode toggle
-  const toggle = document.getElementById('theme-toggle');
-  toggle.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.removeItem('theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-    }
-  });
 </script>
 <script>
 (function() {

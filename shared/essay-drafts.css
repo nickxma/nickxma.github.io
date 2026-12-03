@@ -1,9 +1,9 @@
 :root {
-  --draft-red: #a12d31;
+  --draft-red: var(--poa-error-text, #a12d31);
 }
 
 :root[data-theme="dark"] {
-  --draft-red: #ff9f9b;
+  --draft-red: var(--poa-error-text, #ff9f9b);
 }
 
 /* Retain the theme's contrast for form fields and button labels. */
