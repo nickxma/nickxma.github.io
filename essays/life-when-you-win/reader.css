@@ -38,13 +38,13 @@ main.container { padding-top: clamp(24px, 3vw, 44px); }
   .toc {
     position: sticky;
     z-index: 5;
-    top: max(4px, env(safe-area-inset-top));
+    top: env(safe-area-inset-top, 0px);
   }
-  .toc details { background: var(--cream); box-shadow: 0 3px 12px #0000000c; }
-  .toc summary { gap: 12px; }
-  .toc summary::after { flex-shrink: 0; }
+  .toc details { background: var(--cream); border-block: 1px solid var(--rule); }
+  .toc summary { padding: 0 3px; }
   .toc-current {
     margin-left: auto;
+    font: 400 13px/1.4 system-ui, sans-serif;
     overflow: hidden;
     color: var(--ink-light);
     font-weight: 400;
@@ -69,13 +69,8 @@ main.container { padding-top: clamp(24px, 3vw, 44px); }
 .note-dialog button { min-height: 44px; padding-inline: 12px; background: transparent; border: 1px solid var(--rule); border-radius: 4px; color: inherit; cursor: pointer; }
 .note-copy { font: 400 clamp(17px, 2vw, 20px)/1.55 Georgia, serif; }
 
-.chart-link { display: block; padding-bottom: 8px; text-align: right; cursor: zoom-in; }
-.chart-link::after {
-  content: "Enlarge chart  ⤢";
-  display: inline-block; padding: 8px 0;
-  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
-  font: 550 14px/1.4 system-ui,sans-serif;
-}
+.chart-link { display: block; cursor: zoom-in; }
+.chart-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .chart-dialog {
   width: min(1100px, calc(100vw - 24px)); max-height: 90dvh; margin: auto;
   border: 1px solid var(--rule); border-radius: 4px; background: var(--cream); color: var(--ink);
