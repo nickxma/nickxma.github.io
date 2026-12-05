@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="394" viewBox="0 0 640 394" role="img" aria-labelledby="title description">
+  <title id="title">Practice and awareness</title>
+  <desc id="description">As practice deepens, the curve approaches the dashed awareness line without touching it. Extrinsic motivation is untouched at first, loosens its grip deeper into practice, and has no target in the limit.</desc>
+  <style>
+    svg { --ink: #39334c; --muted: #605a69; --curve: #53558e; --rule: #82788b; --mesa: #ad7154; --heather: #836987; --wash: #bba2bd; }
+    text { font-family: Georgia, "Times New Roman", serif; fill: var(--ink); }
+    .note { fill: var(--muted); font-style: italic; }
+    .legend { font-size: 17px; }
+    .detail { fill: var(--muted); font-size: 15px; }
+    @media (prefers-color-scheme: dark) {
+      svg { --ink: #eee8f5; --muted: #d1c9d6; --curve: #bec8ff; --rule: #afa6be; --mesa: #e3b18f; --heather: #c2a5ca; --wash: #9386b2; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wash" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="var(--wash)" stop-opacity=".38"/>
+      <stop offset=".92" stop-color="var(--wash)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pigment">
+      <stop stop-color="var(--mesa)"/><stop offset=".48" stop-color="var(--heather)"/><stop offset="1" stop-color="var(--curve)"/>
+    </linearGradient>
+    <filter id="drybrush" x="-3%" y="-6%" width="106%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency=".19 .38" numOctaves="2" seed="4" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.8"/>
+    </filter>
+    <path id="rise" d="M22 219 C65 185 129 150 197 128 S359 86 438 77 S561 67 618 64"/>
+  </defs>
+  <text x="20" y="25" font-size="21">Awareness is all you need, whether you win or lose</text>
+  <path d="M22 52 H618" fill="none" stroke="var(--rule)" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <g filter="url(#drybrush)">
+    <path d="M22 219 C65 185 129 150 197 128 S359 86 438 77 S561 67 618 64 V226 H22 Z" fill="url(#wash)"/>
+    <use href="#rise" fill="none" stroke="url(#pigment)" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <text x="615" y="105" text-anchor="end" class="note" font-size="15">always closer, never touching</text>
+  <g>
+    <circle cx="39" cy="206" r="5" fill="var(--mesa)"/>
+    <circle cx="278" cy="104" r="5" fill="var(--heather)"/>
+    <circle cx="595" cy="65.3" r="5" fill="var(--curve)"/>
+  </g>
+  <path d="M22 230 H617 m-7 -4 7 4 -7 4" fill="none" stroke="var(--rule)" stroke-width="1.3"/>
+  <text x="618" y="253" text-anchor="end" class="note" font-size="16">Depth of practice</text>
+  <g transform="translate(20 292)">
+    <circle cx="5" cy="-5" r="4" fill="var(--mesa)"/>
+    <text x="17" class="legend">New to mindfulness</text>
+    <text y="23" class="detail">Extrinsic motivation<tspan x="0" dy="20">is untouched.</tspan></text>
+  </g>
+  <g transform="translate(234 292)">
+    <circle cx="5" cy="-5" r="4" fill="var(--heather)"/>
+    <text x="17" class="legend">Deep into practice</text>
+    <text y="23" class="detail">Extrinsic motivation<tspan x="0" dy="20">loosens its grip.</tspan></text>
+  </g>
+  <g transform="translate(447 292)">
+    <circle cx="5" cy="-5" r="4" fill="var(--curve)"/>
+    <text x="17" class="legend">In the limit</text>
+    <text y="23" class="detail">Extrinsic motivation<tspan x="0" dy="20">has no target.</tspan></text>
+  </g>
+  <text x="20" y="378" class="note" font-size="15">Illustrative, not a measurement.</text>
+</svg>

@@ -15,13 +15,13 @@
 .essay-opening h1 span:last-child { font-style: italic; color: var(--accent); }
 main.container { padding-top: clamp(24px, 3vw, 44px); }
 
-.coastal-diptych {
+.landscape-diptych {
   display: grid;
   gap: 1.25em;
   text-align: center;
   color: var(--ink-light);
 }
-.coastal-diptych span { display: block; margin-top: .35em; font-style: italic; font-size: .9em; }
+.landscape-diptych span { display: block; margin-top: .35em; font-style: italic; font-size: .9em; }
 
 .back-nav { gap: 14px; min-height: 70px; padding: 8px 0; }
 .back-nav a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -84,7 +84,7 @@ main.container { padding-top: clamp(24px, 3vw, 44px); }
 .chart-dialog form { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; }
 .chart-dialog h2 { margin: 0; border: 0; padding: 0; font: 500 18px/1.3 Georgia,serif; }
 .chart-dialog button { min-height: 44px; background: transparent; color: var(--ink); border: 0; font: 550 14px system-ui,sans-serif; cursor: pointer; }
-.chart-detail { overflow: auto; max-height: calc(90dvh - 64px); background: white; }
+.chart-detail { overflow: auto; max-height: calc(90dvh - 64px); background: var(--cream); }
 .chart-detail img { display: block; width: 100%; min-width: 820px; height: auto; }
 
 article p > a, article li > a, .note-copy a {

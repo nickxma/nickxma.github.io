@@ -179,7 +179,6 @@
     article figure { margin: 2.2em 0; }
     article figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
     article figure:first-child { margin-top: 0; }
-    article figure.chart img { background: var(--poa-bg); padding: 8px; }
     article h3 { font-size: 1.05em; margin: 2em 0 0.6em; line-height: 1.4; }
     article ol.positions { margin: 1.2em 0 1.6em 1.4em; }
     article ol.positions li { margin-bottom: 0.9em; padding-left: 0.3em; }
@@ -484,7 +483,7 @@
     }
     @media print { .narration-player { display: none; } }
   </style>
-  <link rel="stylesheet" href="reader.css?v=inline-coast">
+  <link rel="stylesheet" href="reader.css?v=essay-figures">
 </head>
 <body>
 
@@ -556,7 +555,7 @@
 
     <p>I saw this image randomly on Twitter the other day, in a very different context, but it reminded me of a question about mindfulness that I have been thinking about for some time. Two photos of the same sun over the same ocean. One is captioned "life when you win." The other is captioned "life when you lose." They are identical.</p>
 
-    <figure class="coastal-diptych" aria-label="The same coastal sunset, shown twice">
+    <figure class="landscape-diptych" aria-label="The same coastal sunset, shown twice">
       <div>
         <img src="/assets/coastal-sunset.webp" width="920" height="307" alt="The sun over the ocean beside a coastal headland.">
         <span>Life when you win</span>
@@ -605,7 +604,16 @@
 
     <p>If there is a flaw in this reasoning, I have not found it. As far as I can tell, the image is either correct or incorrect.</p>
 
-    <figure><img src="img/win-lose-desert.jpg" width="1200" height="1200" alt="The same desert scene twice, captioned life when you win and life when you lose" loading="lazy"></figure>
+    <figure class="landscape-diptych" id="desert-diptych" aria-label="The same desert mesa, shown twice">
+      <div>
+        <img src="/assets/desert-mesa.webp" loading="lazy" width="920" height="307" alt="Warm light on a flat-topped mesa above a desert plain, with distant buttes on the horizon.">
+        <span>Life when you win</span>
+      </div>
+      <div>
+        <img src="/assets/desert-mesa.webp" loading="lazy" width="920" height="307" alt="">
+        <span>Life when you lose</span>
+      </div>
+    </figure>
 
     <ol class="positions"><li><b>The image is correct.</b> Life when you win and life when you lose are the same. The moment after I win and the moment after I lose are equally complete. Nothing is missing from either one. If so, I cannot call one of them better than the other, because there is nothing one has that the other lacks. And a sacrifice only makes sense if it leads to a better moment later, which on this view no moment can be.</li><li><b>The image is incorrect.</b> Awareness is the same in both lives, but the lives are not the same. Then some futures are better than others, and sacrifice makes sense. But this disagrees with more than the image. Non-dual teachings say nothing exists apart from awareness, and on this position there is something more to a moment than awareness, something that can be better or worse.</li></ol>
 
@@ -687,7 +695,7 @@
 
     <p>I think this is an important question that does not get discussed enough. In the chart below, the straight line represents someone who sees the core teaching in every possible moment. Awareness is all you need, and life when you win and life when you lose are the same. The curve represents a person's practice, rising toward that line the deeper the practice goes. It approaches the line asymptotically, always closer and never touching. The open question is how close we should want to be to that line.</p>
 
-    <figure class="chart"><a class="chart-link" href="img/line-and-curve-v0.29.png" aria-label="Enlarge chart"><img src="img/line-and-curve-v0.29.png" width="1600" height="860" alt="A dashed line at the top, labeled awareness is all you need, whether you win or lose, and a curve of depth of practice rising toward it, always closer, never touching. Three dots on the curve: new to mindfulness, near the bottom, where extrinsic motivation is untouched; deep into practice, partway up, where it loosens its grip; and in the limit, near the line, where it has no target." loading="lazy"></a></figure>
+    <figure class="chart" id="practice-chart"><a class="chart-link" href="img/practice-and-awareness.svg" aria-label="Enlarge chart"><img src="img/practice-and-awareness.svg" width="640" height="394" alt="A dashed line at the top, labeled awareness is all you need, whether you win or lose, and a curve of depth of practice rising toward it, always closer, never touching. Three dots on the curve: new to mindfulness, near the bottom, where extrinsic motivation is untouched; deep into practice, partway up, where it loosens its grip; and in the limit, near the line, where it has no target." loading="lazy"></a></figure>
 
     <p>Far from the line, getting closer is plainly good. A person who worries about small things suffers for no benefit, and the early lessons of practice take much of that away. I believe this is why the dilemma does not show up until much later in practice. As the curve approaches the line, a person's life begins to look like the life of a monk who has given up worldly ambition. Somewhere between those two extremes, moving closer starts to cost something, and the practice itself does not say where.</p>
 
@@ -703,7 +711,16 @@
 
     <p>Modern mindfulness makes a different promise, that you can have the practice and keep your drive.<sup class="fn-ref" id="ref-6"><a href="#fn-6">6</a></sup> One of the best-known modern meditation books, Dan Harris's <i>10% Happier</i>, says in its subtitle that he "reduced stress without losing my edge." For someone new to mindfulness, I think the promise holds. They can be ten percent happier and keep their edge, because they have not yet come to appreciate that this moment is already perfect, so nothing has called their extrinsic motivation into doubt. For those who look closely and reliably find that nothing is missing, the promise fades. How can a person find nothing missing and still be driven by the feeling that something is?</p>
 
-    <figure><img src="img/win-lose-lake.jpg" width="1200" height="1200" alt="The same lake scene twice, captioned life when you win and life when you lose" loading="lazy"></figure>
+    <figure class="landscape-diptych" id="lake-diptych" aria-label="The same alpine lake, shown twice">
+      <div>
+        <img src="/assets/alpine-lake.webp" loading="lazy" width="920" height="307" alt="Pink light on snow-capped peaks reflected in an alpine lake beside a rocky shore.">
+        <span>Life when you win</span>
+      </div>
+      <div>
+        <img src="/assets/alpine-lake.webp" loading="lazy" width="920" height="307" alt="">
+        <span>Life when you lose</span>
+      </div>
+    </figure>
 
     <hr>
 
